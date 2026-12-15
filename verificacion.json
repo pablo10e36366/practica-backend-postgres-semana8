@@ -1,0 +1,230 @@
+{
+  "verificado_en": "2026-12-14T20:23:24-05:00",
+  "estudiante": "Pablo Mateo Ortega Loja",
+  "actividad": "TAS8 - Backend con PostgreSQL y pgAdmin",
+  "entorno": {
+    "docker": "29.4.1",
+    "compose": "5.1.3",
+    "postgresql": "postgres (PostgreSQL) 16.15 (Debian 16.15-1.pgdg13+2)"
+  },
+  "servicios": [
+    {
+      "servicio": "backend",
+      "nombre": "tas8-backend-backend-1",
+      "id": "08319cc130b78dc54192bc502a6a07a8c12b10049f3e77d74c35e21861e5dde4",
+      "imagen": "tas8-backend:multistage",
+      "salud": "healthy"
+    },
+    {
+      "servicio": "pgadmin",
+      "nombre": "tas8-backend-pgadmin-1",
+      "id": "30776c4f5f3e32672002d9459ec3c72afdaf0b7335e61bd8e0b199888c03e861",
+      "imagen": "dpage/pgadmin4:9.20",
+      "salud": "healthy"
+    },
+    {
+      "servicio": "postgres",
+      "nombre": "tas8-backend-postgres-1",
+      "id": "b883b8791f8b5eb5db6863d6c3dfcf38e5b4a369e8e95d9fd95e91b2d6328f52",
+      "imagen": "postgres:16",
+      "salud": "healthy"
+    }
+  ],
+  "red": "tas8-backend_red_backend",
+  "volumenes": [
+    "tas8-backend_pgadmin_data",
+    "tas8-backend_postgres_data"
+  ],
+  "api_health": {
+    "database": "postgresql",
+    "ok": true
+  },
+  "pruebas_api": {
+    "cantidad": 12,
+    "resultado": "OK",
+    "evidencia": "evidencias/10-doce-pruebas-api-aprobadas.png"
+  },
+  "pruebas_interfaz": {
+    "resultados": [
+      {
+        "prueba": "El inventario se muestra y comprueba la conexión PostgreSQL",
+        "correcta": true
+      },
+      {
+        "prueba": "Crear y editar productos desde la interfaz usa el backend real",
+        "correcta": true
+      },
+      {
+        "prueba": "La eliminación con confirmación borra el registro",
+        "correcta": true
+      },
+      {
+        "prueba": "La búsqueda consulta el endpoint con un filtro",
+        "correcta": true
+      },
+      {
+        "prueba": "La documentación muestra métodos, rutas y respuestas",
+        "correcta": true
+      },
+      {
+        "prueba": "La interfaz móvil mantiene el desplazamiento de la tabla dentro de su panel",
+        "correcta": true
+      },
+      {
+        "prueba": "Sin errores JavaScript durante las operaciones",
+        "correcta": true
+      }
+    ],
+    "errores": []
+  },
+  "pgadmin": {
+    "conexion": true,
+    "base": "inventario",
+    "usuario": "inventario_app",
+    "consulta": "SELECT id,codigo,nombre,precio,stock FROM public.productos ORDER BY id;",
+    "registro_testigo_visible": true
+  },
+  "persistencia": {
+    "registro_antes": {
+      "actualizado_en": "2026-12-15T01:02:26.944161+00:00",
+      "codigo": "PERSIST-TAS8",
+      "creado_en": "2026-12-15T01:02:26.752053+00:00",
+      "descripcion": "Testigo para comprobar que el volumen conserva los datos.",
+      "id": 12,
+      "nombre": "Producto persistente de Pablo Ortega",
+      "precio": "14.90",
+      "stock": 18
+    },
+    "registro_despues": {
+      "actualizado_en": "2026-12-15T01:02:26.944161+00:00",
+      "codigo": "PERSIST-TAS8",
+      "creado_en": "2026-12-15T01:02:26.752053+00:00",
+      "descripcion": "Testigo para comprobar que el volumen conserva los datos.",
+      "id": 12,
+      "nombre": "Producto persistente de Pablo Ortega",
+      "precio": "14.90",
+      "stock": 18
+    },
+    "datos_identicos": true,
+    "contenedores_anteriores": [
+      "96dbf6248e7ac2397aecb8c7cefdf6db83799596f9f00d6d20dd65b44a988fee",
+      "2265601be393700a41a954d158da58ee9326fc1c775f4a945ffc195650a09db6",
+      "d50fc11c60619b575ca5a9cad4507f1dd8b489e0047d1660f8e22dbfa308e2e0"
+    ],
+    "contenedores_nuevos": [
+      "08319cc130b78dc54192bc502a6a07a8c12b10049f3e77d74c35e21861e5dde4",
+      "30776c4f5f3e32672002d9459ec3c72afdaf0b7335e61bd8e0b199888c03e861",
+      "b883b8791f8b5eb5db6863d6c3dfcf38e5b4a369e8e95d9fd95e91b2d6328f52"
+    ],
+    "todos_recreados": true,
+    "volumenes_conservados": true
+  },
+  "imagenes": {
+    "medida": "docker image ls; valores redondeados que muestra este motor local",
+    "imagenes": [
+      {
+        "imagen": "tas8-backend:single-stage",
+        "tamano_mostrado": "693MB",
+        "bytes_aproximados": 693000000,
+        "id": "sha256:8574f0347d9c1c4d32a7f80107da1655f6cdcf8d696327e7b123b46a39272517",
+        "usuario": "backend",
+        "gcc": "/usr/bin/gcc"
+      },
+      {
+        "imagen": "tas8-backend:multistage",
+        "tamano_mostrado": "256MB",
+        "bytes_aproximados": 256000000,
+        "id": "sha256:2ee76d8c2e94ea501e46fba87517535bae2700b70be0ae1acdc671d5fc5bf4fd",
+        "usuario": "backend",
+        "gcc": "no instalado"
+      }
+    ],
+    "reduccion_porcentual_aproximada": 63.06
+  },
+  "usuario_postgresql_sin_superusuario": true,
+  "backend_usuario": "backend",
+  "backend_raiz_solo_lectura": true,
+  "cantidad_productos_final": 5,
+  "capturas": [
+    {
+      "archivo": "evidencias/01-entorno-docker-y-servicios.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/02-dockerfile-multietapa.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/03-contenedores-red-volumenes-y-usuario.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/04-comparacion-real-de-imagenes.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/05-inventario-crud-con-postgresql.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/06-documentacion-api-rest.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/07-interfaz-movil.png",
+      "ancho": 390,
+      "alto": 1349
+    },
+    {
+      "archivo": "evidencias/08-pgadmin-conexion-postgresql.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/09-pgadmin-consulta-productos.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/10-doce-pruebas-api-aprobadas.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/11-api-post-201-y-get-200.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/12-api-put-200-delete-204-y-get-404.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/13-registro-testigo-antes-de-recrear.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/14-contenedores-retirados-volumenes-conservados.png",
+      "ancho": 1400,
+      "alto": 950
+    },
+    {
+      "archivo": "evidencias/15-datos-conservados-con-contenedores-nuevos.png",
+      "ancho": 1400,
+      "alto": 950
+    }
+  ],
+  "revision_publicacion": {
+    "enlaces_locales": true,
+    "utf8": true,
+    "archivos_publicos_sin_contrasenas_reales": true
+  }
+}

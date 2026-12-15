@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}API REST · Bodega{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">UNA API, OPERACIONES CLARAS</p><h1>Tu backend,<br><span>documentado.</span></h1><p class="heading-description">API REST de productos · Respuestas JSON · Persistencia en PostgreSQL.</p></div><a class="button primary" href="/api/health" target="_blank" rel="noopener noreferrer">Comprobar API {{ icon('code') }}</a></section>
+<section class="docs-grid"><article class="docs-card"><h2>Endpoints disponibles</h2><p class="muted">Las operaciones de creación y edición reciben un objeto JSON.</p><div class="endpoint"><span class="method get">GET</span><code>/api/health</code><p>Comprueba la conexión a PostgreSQL.</p></div><div class="endpoint"><span class="method get">GET</span><code>/api/productos</code><p>Lista productos. Admite <code>?q=nombre</code>.</p></div><div class="endpoint"><span class="method get">GET</span><code>/api/productos/1</code><p>Consulta un producto por su ID.</p></div><div class="endpoint"><span class="method post">POST</span><code>/api/productos</code><p>Crea un producto. Devuelve 201 y su ubicación.</p></div><div class="endpoint"><span class="method put">PUT</span><code>/api/productos/1</code><p>Sustituye los datos del producto.</p></div><div class="endpoint"><span class="method delete">DELETE</span><code>/api/productos/1</code><p>Elimina el producto. Devuelve 204 sin cuerpo.</p></div></article><div class="docs-stack"><article class="docs-card"><h2>Ejemplo de cuerpo JSON</h2><pre>{
+  "codigo": "PROD-API",
+  "nombre": "Cuaderno de laboratorio",
+  "precio": "3.50",
+  "stock": 12,
+  "descripcion": "Registro de demostración"
+}</pre><p class="muted small">Precio: importe no negativo, con hasta dos decimales. Stock: entero no negativo. El código se normaliza a mayúsculas.</p></article><article class="docs-card"><h2>Respuestas que te orientan</h2><div class="status-list"><p><strong>200 / 201</strong> Consulta, edición o creación correctas.</p><p><strong>204</strong> Eliminación completada.</p><p><strong>400 / 415</strong> Datos o formato incorrectos.</p><p><strong>404</strong> Producto inexistente.</p><p><strong>409</strong> Código duplicado.</p><p><strong>503</strong> PostgreSQL no está disponible.</p></div></article></div></section><p class="lab-note">Práctica local de CRUD sin autenticación de usuarios. Los puertos se publican solo en 127.0.0.1; esta configuración está destinada al laboratorio.</p>
+{% endblock %}

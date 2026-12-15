@@ -1,0 +1,22 @@
+{
+  "medida": "docker image ls; valores redondeados que muestra este motor local",
+  "imagenes": [
+    {
+      "imagen": "tas8-backend:single-stage",
+      "tamano_mostrado": "693MB",
+      "bytes_aproximados": 693000000,
+      "id": "sha256:8574f0347d9c1c4d32a7f80107da1655f6cdcf8d696327e7b123b46a39272517",
+      "usuario": "backend",
+      "gcc": "/usr/bin/gcc"
+    },
+    {
+      "imagen": "tas8-backend:multistage",
+      "tamano_mostrado": "256MB",
+      "bytes_aproximados": 256000000,
+      "id": "sha256:2ee76d8c2e94ea501e46fba87517535bae2700b70be0ae1acdc671d5fc5bf4fd",
+      "usuario": "backend",
+      "gcc": "no instalado"
+    }
+  ],
+  "reduccion_porcentual_aproximada": 63.06
+}

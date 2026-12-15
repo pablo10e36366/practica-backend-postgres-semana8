@@ -1,0 +1,9 @@
+.env
+.local/
+__pycache__/
+*.pyc
+*.log
+*.sql.gz
+*.dump
+venv/
+.venv/

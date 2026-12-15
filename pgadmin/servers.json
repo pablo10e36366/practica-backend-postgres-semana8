@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "TAS8 - PostgreSQL del inventario",
+      "Group": "Laboratorio de Pablo Ortega",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "inventario",
+      "Username": "inventario_app",
+      "SSLMode": "prefer"
+    }
+  }
+}
