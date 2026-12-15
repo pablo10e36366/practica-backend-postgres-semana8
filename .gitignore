@@ -1,5 +1,6 @@
 .env
 .local/
+/guion_audio.md
 __pycache__/
 *.pyc
 *.log

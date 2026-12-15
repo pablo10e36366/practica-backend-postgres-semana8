@@ -2,7 +2,7 @@
 
 Práctica de **Pablo Mateo Ortega Loja**, Instituto Sudamericano, Tendencias Tecnológicas, semana 8.
 
-**[Leer el informe con las capturas](informe.md)** · **[Guion para grabar el audio](guion_audio.md)**
+**[Leer el informe con las capturas](informe.md)**
 
 Aplicación de inventario con API REST y una interfaz para crear, consultar, editar y eliminar productos. Los datos se guardan en PostgreSQL; pgAdmin permite revisarlos desde su panel. Docker Compose inicia los tres servicios en el equipo local.
 
@@ -118,7 +118,6 @@ docker-compose.yml         Servicios, red, volúmenes y comprobaciones de salud
 .env.example               Ejemplo de configuración sin contraseñas reales
 evidencias/                Capturas de la práctica
 informe.md                 Informe de entrega
-guion_audio.md             Texto de apoyo para grabar el audio propio
 ```
 
 Las variables de inicialización de PostgreSQL y el script de creación de usuarios se aplican al crear un volumen vacío. Cambiar una contraseña solamente en `.env` después del primer inicio no modifica automáticamente la contraseña guardada en PostgreSQL.

@@ -288,6 +288,6 @@ Aprendí a coordinar un backend, PostgreSQL y pgAdmin en una misma solución de 
 
 La construcción multietapa permitió retirar las herramientas de compilación de la imagen final y reducir su tamaño en aproximadamente un 63 %. El CRUD, las consultas en pgAdmin y la recreación de los contenedores aportaron evidencias prácticas del funcionamiento de la solución.
 
-Para la entrega se utiliza el **enlace a este informe Markdown** y se adjunta un **audio MP3 de al menos 60 segundos, grabado con la voz del estudiante**, explicando lo aprendido. Preparé un [guion de apoyo](guion_audio.md); la grabación es un archivo adicional que debe adjuntarse en la plataforma.
+Para la entrega se utiliza el **enlace a este informe Markdown** y se adjunta un **audio MP3 de al menos 60 segundos, grabado con la voz del estudiante**, explicando lo aprendido. La grabación es un archivo adicional que debe adjuntarse en la plataforma.
 
 El código, los archivos de despliegue y las instrucciones para reproducir la práctica se encuentran en el [README del repositorio](README.md). Los resultados comprobables también se resumen en [verificacion.json](verificacion.json).
